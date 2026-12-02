@@ -77,10 +77,10 @@ const Footer = () => {
                 Tamil Nadu 641002
               </li>
               <li>
-                <strong>Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a>
+                <strong>Phone:</strong> <a href="tel:+919750366770">+91 97503 66770</a>
               </li>
               <li>
-                <strong>Email:</strong> <a href="mailto:info@vigneshwaracurtains.com">info@vigneshwaracurtains.com</a>
+                <strong>Email:</strong> <a href="mailto:vcwservices@gmail.com">vcwservices@gmail.com</a>
               </li>
               <li>
                 <strong>Hours:</strong><br />

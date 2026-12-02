@@ -166,22 +166,20 @@ const Contact = () => {
 
                 <div className="info-card">
                   <h3>Call Us</h3>
-                  <p>+91 98765 43210</p>
-                  <p>+91 98765 43211</p>
+                  <p><a href="tel:+919750366770">+91 97503 66770</a></p>
                   <p className="text-small">Mon-Sat hours</p>
                 </div>
 
                 <div className="info-card">
                   <h3>Email Us</h3>
-                  <p><a href="mailto:info@vigneshwaracurtains.com">info@vigneshwaracurtains.com</a></p>
-                  <p><a href="mailto:orders@vigneshwaracurtains.com">orders@vigneshwaracurtains.com</a></p>
+                  <p><a href="mailto:vcwservices@gmail.com">vcwservices@gmail.com</a></p>
                 </div>
 
                 <div className="info-card">
                   <h3>WhatsApp</h3>
                   <p>Quick responses during business hours</p>
                   <a
-                    href="https://wa.me/919876543210?text=Hi, I would like to schedule a consultation."
+                    href="https://wa.me/919750366770?text=Hi, I would like to schedule a consultation."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-whatsapp"

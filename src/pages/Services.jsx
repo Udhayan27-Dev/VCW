@@ -289,7 +289,7 @@ const Services = () => {
             <p className="cta-subtitle">Schedule your free consultation today.</p>
             <div className="cta-buttons">
               <Link to="/contact" className="btn btn-primary btn-lg">Book Consultation</Link>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="btn btn-outline-light btn-lg">WhatsApp Us</a>
+              <a href="https://wa.me/919750366770" target="_blank" rel="noopener noreferrer" className="btn btn-outline-light btn-lg">WhatsApp Us</a>
             </div>
           </ScrollReveal>
         </div>

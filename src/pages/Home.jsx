@@ -308,7 +308,7 @@ const Home = () => {
               <p>Book a free in-home consultation and let us bring your vision to life.</p>
               <div className="cta-actions">
                 <Link to="/contact" className="btn btn-primary cta-btn">Book Free Consultation</Link>
-                <a href="tel:+919876543210" className="btn btn-outline cta-btn-outline">Call Now: +91 98765 43210</a>
+                <a href="tel:+919750366770" className="btn btn-outline cta-btn-outline">Call Now: +91 97503 66770</a>
               </div>
             </div>
           </ScrollReveal>

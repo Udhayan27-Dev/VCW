@@ -207,7 +207,7 @@ const Catalogue = () => {
                     <div className="product-bottom">
                       <span className="product-price">{product.price}</span>
                       <a
-                        href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                        href={`https://wa.me/919750366770?text=${encodeURIComponent(
                           `Hi, I am interested in the ${product.title} from your E-Catalogue. Can you provide more details?`
                         )}`}
                         target="_blank"
@@ -232,7 +232,7 @@ const Catalogue = () => {
             <p>Our experts can help you find the perfect match for your space.</p>
             <div className="cta-buttons">
               <Link to="/contact" className="btn-primary">Visit Showroom</Link>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <a href="https://wa.me/919750366770" target="_blank" rel="noopener noreferrer" className="btn-secondary">
                 WhatsApp Us
               </a>
             </div>

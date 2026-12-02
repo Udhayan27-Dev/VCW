@@ -177,8 +177,8 @@ const About = () => {
                 <div className="detail-item">
                   <h4>Contact Info</h4>
                   <p>
-                    <a href="tel:+919876543210">+91 98765 43210</a><br/>
-                    <a href="mailto:info@vigneshwaracurtains.com">info@vigneshwaracurtains.com</a>
+                    <a href="tel:+919750366770">+91 97503 66770</a><br/>
+                    <a href="mailto:vcwservices@gmail.com">vcwservices@gmail.com</a>
                   </p>
                 </div>
                 
