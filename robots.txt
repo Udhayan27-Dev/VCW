@@ -3,4 +3,4 @@ Allow: /
 Allow: /images/
 Disallow: /assets/
 Crawl-delay: 1
-Sitemap: https://www.vigneshwaracurtains.com/sitemap.xml
+Sitemap: https://www.vcwservices.in/sitemap.xml
