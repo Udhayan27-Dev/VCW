@@ -9,8 +9,8 @@ import './About.css';
 
 const About = () => {
   usePageSEO({
-    title: 'About Vigneshwara Curtains Works | 10+ Years in Coimbatore',
-    description: 'Learn about Vigneshwara Curtains Works & Services (VCW) — transforming 5,000+ Coimbatore homes with bespoke curtains, tracks, and blinds since 2010.',
+    title: 'About Vigneshwara Curtains Works | 20+ Years in Coimbatore',
+    description: 'Learn about Vigneshwara Curtains Works & Services (VCW) — transforming 5,000+ Coimbatore homes with bespoke curtains, tracks, and blinds for over 20 years.',
   });
 
   return (
@@ -18,7 +18,7 @@ const About = () => {
       <PageHero 
         label="ABOUT US"
         title="Our Story"
-        subtitle="A decade of transforming Coimbatore homes with elegance and craftsmanship"
+        subtitle="Over two decades of transforming Coimbatore homes with elegance and craftsmanship"
       />
 
       {/* Company Story Section */}
@@ -75,7 +75,7 @@ const About = () => {
         <div className="container">
           <div className="stats-grid">
             <ScrollReveal direction="up" delay={0.1} className="stat-item">
-              <Counter end={10} suffix="+" className="stat-number" />
+              <Counter end={20} suffix="+" className="stat-number" />
               <p className="stat-label">Years of Excellence</p>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={0.2} className="stat-item">

@@ -46,6 +46,26 @@ const HEADING_STYLES = [
     desc: 'Crisp square boxes, classic form.',
     image: '/images/headings/box-pleat.jpg',
   },
+  {
+    name: 'Loop Belt',
+    desc: 'Soft fabric tabs for a relaxed, modern hang.',
+    image: '/images/headings/loop-belt.jpg',
+  },
+];
+
+const ROD_TRACKS = [
+  {
+    name: 'Eyelet Rod',
+    tag: 'Rod System',
+    desc: 'Architectural metal curtain rods with turned finials — built for smooth eyelet ring glide and bold visual presence.',
+    image: '/images/tracks/eyelet-rod.jpg',
+  },
+  {
+    name: 'Pleated Track',
+    tag: 'Track System',
+    desc: 'Extruded aluminium glide channel with silent twin-wheel carriers and precision hooks for pinch, ripple, and box pleats.',
+    image: '/images/tracks/pleated-track.jpg',
+  },
 ];
 
 const OFFERINGS = [
@@ -94,7 +114,7 @@ const OFFERINGS = [
 ];
 
 const STATS = [
-  { end: 10, suffix: '+', label: 'Years of Excellence' },
+  { end: 20, suffix: '+', label: 'Years of Excellence' },
   { end: 5000, suffix: '+', label: 'Happy Homes' },
   { end: 500, suffix: '+', label: 'Fabric Varieties' },
   { end: 15000, suffix: '+', label: 'Windows Transformed' },
@@ -186,6 +206,41 @@ const Home = () => {
                     <p>{style.desc}</p>
                   </div>
                 </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Rod & Track Systems */}
+      <section className="tracks-section" aria-label="Curtain rods and tracks">
+        <div className="container">
+          <ScrollReveal>
+            <div className="section-header text-center">
+              <span className="section-label">Hardware &amp; Support</span>
+              <h2 className="section-title">Rods &amp; Track Systems</h2>
+              <p className="section-subtitle">
+                Precision-engineered rods and glide tracks matched to your curtain heading style.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="tracks-grid">
+            {ROD_TRACKS.map((item, index) => (
+              <ScrollReveal key={item.name} delay={index * 0.08}>
+                <article className="track-card">
+                  <div className="track-thumb">
+                    <img
+                      src={getAssetUrl(item.image)}
+                      alt={`${item.name} curtain hardware`}
+                    />
+                    <span className="track-tag">{item.tag}</span>
+                  </div>
+                  <div className="track-card-body">
+                    <h3>{item.name}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                </article>
               </ScrollReveal>
             ))}
           </div>
