@@ -8,6 +8,7 @@ import ScrollReveal from '../components/UI/ScrollReveal';
 import TiltCard from '../components/UI/TiltCard';
 import TestimonialCarousel from '../components/UI/TestimonialCarousel';
 import { getAssetUrl } from '../utils/imageUtils';
+import { usePageSEO } from '../utils/usePageSEO';
 import './Home.css';
 
 const MARQUEE_ITEMS = [
@@ -106,7 +107,31 @@ const PROCESS_STEPS = [
   { num: '04', title: 'Installation', desc: 'White-glove fitting with flawless track operation.' },
 ];
 
+const FAQS = [
+  {
+    q: 'Where can I buy custom curtains in Coimbatore with free home measurement?',
+    a: 'Vigneshwara Curtains Works & Services (VCW), located at Shop No: 1134, Thadagam Road, RS Puram, Coimbatore, offers 500+ fabrics with free in-home swatch consultation, measurement, custom stitching, and installation across Coimbatore.',
+  },
+  {
+    q: 'What curtain stitching and heading styles does Vigneshwara Curtains offer?',
+    a: 'We custom-stitch Ripple Fold, Pinch Pleat, Eyelet, Goblet, and Box Pleat curtains paired with extruded aluminium glide tracks and twin-wheel carriers.',
+  },
+  {
+    q: 'How long does custom curtain installation take in Coimbatore?',
+    a: 'Once you select the fabric and heading style, custom fabrication and white-glove installation typically take 3 to 7 working days.',
+  },
+  {
+    q: 'Do you provide motorized curtains and window blinds in Coimbatore?',
+    a: 'Yes. We supply and install Somfy motorized curtain tracks (compatible with Alexa and Google Home), zebra blinds, roller blinds, roman blinds, designer wallpapers, and mosquito nets.',
+  },
+];
+
 const Home = () => {
+  usePageSEO({
+    title: 'Vigneshwara Curtains Works | Best Custom Curtains & Blinds in Coimbatore',
+    description: 'Vigneshwara Curtains Works & Services (VCW) in RS Puram, Coimbatore — bespoke curtains (ripple fold, pinch pleat, eyelet, goblet, box pleat), window blinds, Somfy motorized tracks, wallpapers & mosquito nets since 2010.',
+  });
+
   return (
     <div className="home-page">
       {/* 1. Entrance — full-screen realistic curtain track, hooks & drapes */}
@@ -264,7 +289,29 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 10. CTA */}
+      {/* 10. FAQ (matches FAQPage Schema for Search & AI) */}
+      <section className="home-faq" aria-label="Frequently asked questions about curtains in Coimbatore">
+        <div className="container">
+          <ScrollReveal>
+            <div className="section-header text-center">
+              <span className="section-label">Coimbatore Curtain Guide</span>
+              <h2 className="section-title">Frequently Asked Questions</h2>
+            </div>
+          </ScrollReveal>
+          <div className="home-faq-grid">
+            {FAQS.map((item, idx) => (
+              <ScrollReveal key={item.q} delay={idx * 0.06}>
+                <article className="home-faq-card">
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. CTA */}
       <section className="cta" aria-label="Book a consultation">
         <div className="cta-folds" aria-hidden="true" />
         <div className="container">

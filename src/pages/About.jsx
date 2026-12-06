@@ -4,9 +4,15 @@ import PageHero from '../components/UI/PageHero';
 import ScrollReveal from '../components/UI/ScrollReveal';
 import Counter from '../components/UI/Counter';
 import { getAssetUrl } from '../utils/imageUtils';
+import { usePageSEO } from '../utils/usePageSEO';
 import './About.css';
 
 const About = () => {
+  usePageSEO({
+    title: 'About Vigneshwara Curtains Works | 10+ Years in Coimbatore',
+    description: 'Learn about Vigneshwara Curtains Works & Services (VCW) — transforming 5,000+ Coimbatore homes with bespoke curtains, tracks, and blinds since 2010.',
+  });
+
   return (
     <div className="about-page">
       <PageHero 

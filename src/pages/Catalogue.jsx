@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/UI/ScrollReveal';
 import FilterTabs from '../components/UI/FilterTabs';
 import { getAssetUrl } from '../utils/imageUtils';
+import { usePageSEO } from '../utils/usePageSEO';
 import './Catalogue.css';
 
 const TABS = [
@@ -98,6 +99,10 @@ const PRODUCTS = [
 ];
 
 const Catalogue = () => {
+  usePageSEO({
+    title: 'Curtain Fabrics & Blinds Catalogue Coimbatore | VCW',
+    description: 'Browse 500+ curtain fabrics, blackout velvets, sheer linens, blind systems, and motorized tracks available at VCW Coimbatore.',
+  });
   const [activeTab, setActiveTab] = useState('all');
   const [showGate, setShowGate] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '' });

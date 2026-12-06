@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import ScrollReveal from '../components/UI/ScrollReveal';
 import { useToast } from '../components/UI/Toast';
+import { usePageSEO } from '../utils/usePageSEO';
 import './Contact.css';
 
 const Contact = () => {
-  const { addToast } = useToast ? useToast() : { addToast: () => {} };
+  usePageSEO({
+    title: 'Book Free Home Curtain Consultation in Coimbatore | VCW',
+    description: 'Visit our RS Puram showroom on Thadagam Road or book a free home swatch & measurement visit anywhere in Coimbatore. Call +91 97503 66770.',
+  });
+  const toastContext = useToast();
+  const addToast = toastContext?.addToast ?? (() => {});
 
   const [formData, setFormData] = useState({
     name: '',

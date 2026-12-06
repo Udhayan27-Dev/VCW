@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import PageHero from '../components/UI/PageHero';
 import ScrollReveal from '../components/UI/ScrollReveal';
 import { getAssetUrl } from '../utils/imageUtils';
+import { usePageSEO } from '../utils/usePageSEO';
 import './Services.css';
 
 const AccordionItem = ({ title, children, isOpen, onClick }) => {
@@ -34,6 +35,10 @@ const AccordionItem = ({ title, children, isOpen, onClick }) => {
 };
 
 const Services = () => {
+  usePageSEO({
+    title: 'Custom Curtains, Blinds & Motorized Tracks in Coimbatore | VCW',
+    description: 'Explore custom curtains, zebra & roller blinds, Somfy motorized tracks, wallpapers, and pleated mosquito nets in Coimbatore with free home measurement.',
+  });
   const location = useLocation();
   const [openCollection, setOpenCollection] = useState(0);
   const [openFAQ, setOpenFAQ] = useState(null);

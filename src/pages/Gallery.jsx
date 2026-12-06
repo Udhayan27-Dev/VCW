@@ -5,6 +5,7 @@ import ScrollReveal from '../components/UI/ScrollReveal';
 import FilterTabs from '../components/UI/FilterTabs';
 import Lightbox from '../components/UI/Lightbox';
 import { getAssetUrl } from '../utils/imageUtils';
+import { usePageSEO } from '../utils/usePageSEO';
 import './Gallery.css';
 
 const TABS = [
@@ -83,6 +84,10 @@ const GALLERY_ITEMS = [
 ];
 
 const Gallery = () => {
+  usePageSEO({
+    title: 'Curtain & Blinds Installations Gallery in Coimbatore | VCW',
+    description: 'View completed custom curtains, zebra blinds, and interior installations across RS Puram, Race Course, Peelamedu, and Coimbatore homes.',
+  });
   const [activeTab, setActiveTab] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
