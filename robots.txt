@@ -1,6 +1,27 @@
 User-agent: *
 Allow: /
-Allow: /images/
-Disallow: /assets/
-Crawl-delay: 1
+
+# Explicitly welcome AI Search & Agentic Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://www.vcwservices.in/sitemap.xml
+# LLMs.txt: https://www.vcwservices.in/llms.txt

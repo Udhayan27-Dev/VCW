@@ -3,49 +3,57 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.vcwservices.in/</loc>
-    <lastmod>2024-01-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.vcwservices.in/images/hero/hero-main.png</image:loc>
-      <image:title>Vigneshwara Curtains Premium Window Solutions</image:title>
+      <image:title>Vigneshwara Curtains Works — Premium Curtains in Coimbatore</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vcwservices.in/images/headings/ripple-fold.jpg</image:loc>
+      <image:title>Ripple Fold Curtain Heading Style Coimbatore</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.vcwservices.in/images/headings/pinch-pleat.jpg</image:loc>
+      <image:title>Pinch Pleat Curtain Heading Style Coimbatore</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://www.vcwservices.in/contact</loc>
-    <lastmod>2024-01-01</lastmod>
+    <loc>https://www.vcwservices.in/services</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.vcwservices.in/services</loc>
-    <lastmod>2024-01-01</lastmod>
+    <loc>https://www.vcwservices.in/contact</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.vcwservices.in/gallery</loc>
-    <lastmod>2024-01-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://www.vcwservices.in/images/gallery/curtains-bedroom.png</image:loc>
-      <image:title>Royal Velvet Bedroom Curtains</image:title>
+      <image:title>Custom Bedroom Curtains in Coimbatore</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.vcwservices.in/images/gallery/blinds-modern.png</image:loc>
-      <image:title>Modern Zebra Blinds</image:title>
+      <image:title>Modern Zebra Window Blinds in Coimbatore</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.vcwservices.in/catalogue</loc>
-    <lastmod>2024-01-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.vcwservices.in/about</loc>
-    <lastmod>2024-01-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
