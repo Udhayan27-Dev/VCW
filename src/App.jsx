@@ -14,6 +14,9 @@ import Contact from './pages/Contact';
 function ScrollToTopOnNav() {
   const { pathname } = useLocation();
   useEffect(() => {
+    if (window.__vcwLenis) {
+      window.__vcwLenis.scrollTo(0, { immediate: true });
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
   return null;

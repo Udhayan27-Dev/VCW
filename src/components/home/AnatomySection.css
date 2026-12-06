@@ -1,0 +1,533 @@
+/* ============================================
+   VCW Anatomy — Track & Hardware Deep Dive
+   ============================================ */
+
+.anatomy {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #171210;
+  color: var(--color-text-on-dark);
+  overflow: hidden;
+}
+
+.anatomy-inner {
+  position: relative;
+  height: 100%;
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header (floats cleanly over top of full-screen canvas) ── */
+.anatomy-header {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  padding: calc(var(--nav-height) + var(--space-4)) var(--space-6) var(--space-4);
+  pointer-events: none;
+}
+
+.anatomy-title {
+  color: #f5efe4;
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  margin-bottom: var(--space-2);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.anatomy-sub {
+  font-size: var(--text-sm);
+  color: rgba(245, 239, 228, 0.85);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Scene (full-bleed viewport fill on desktop) ── */
+.anatomy-scene-wrap {
+  position: static;
+  flex: 1;
+  width: 100%;
+}
+
+.anatomy-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #d8d9ce;
+  z-index: 1;
+}
+
+/* Subtle top & bottom dark scrims so overlaid text stays crisp over the light wall */
+.anatomy-stage::before,
+.anatomy-stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.anatomy-stage::before {
+  top: 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(16, 12, 9, 0.25) 55%, rgba(16, 12, 9, 0) 100%);
+}
+
+.anatomy-stage::after {
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(0deg, rgba(16, 12, 9, 0.72) 0%, rgba(16, 12, 9, 0.2) 55%, rgba(16, 12, 9, 0) 100%);
+}
+
+.anatomy-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* ── Callout overlay ── */
+.anatomy-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.callout {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.callout-box {
+  position: relative;
+  min-width: 280px;
+  max-width: 345px;
+  padding: 20px 24px 22px;
+  background: linear-gradient(155deg, rgba(22, 17, 13, 0.9), rgba(12, 9, 7, 0.95));
+  border: 1px solid rgba(217, 168, 119, 0.36);
+  border-left: 3px solid #d9a877;
+  border-radius: 18px;
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 52px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.callout-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 168, 119, 0.65), transparent);
+}
+
+.callout-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ecc192;
+  background: rgba(217, 168, 119, 0.14);
+  border: 1px solid rgba(217, 168, 119, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.callout-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ecc192;
+  box-shadow: 0 0 8px rgba(236, 193, 146, 0.95);
+}
+
+.callout-box h4 {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.callout-box p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(250, 245, 238, 0.9);
+}
+
+/* Connector line + pulsing dot */
+.callout::before {
+  content: '';
+  position: absolute;
+  width: 44px;
+  height: 1px;
+}
+
+.callout::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9a877;
+  box-shadow: 0 0 12px rgba(217, 168, 119, 0.95);
+  animation: calloutPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes calloutPulse {
+  0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
+  50% { transform: translateY(-50%) scale(1.5); opacity: 0.65; }
+}
+
+/* Right-facing connectors */
+.callout--tl::before,
+.callout--bl::before,
+.callout--l::before {
+  left: 100%;
+  top: 50%;
+  margin-left: 6px;
+  background: linear-gradient(90deg, rgba(217, 168, 119, 0.85), rgba(217, 168, 119, 0.15));
+}
+
+.callout--tl::after,
+.callout--bl::after,
+.callout--l::after {
+  left: calc(100% + 50px);
+  top: 50%;
+}
+
+/* Left-facing connectors */
+.callout--tr::before,
+.callout--br::before,
+.callout--r::before {
+  right: 100%;
+  top: 50%;
+  margin-right: 6px;
+  background: linear-gradient(270deg, rgba(217, 168, 119, 0.85), rgba(217, 168, 119, 0.15));
+}
+
+.callout--tr::after,
+.callout--br::after,
+.callout--r::after {
+  right: calc(100% + 50px);
+  top: 50%;
+}
+
+/* Up-facing connector (bottom-center callout) */
+.callout--b::before {
+  left: 50%;
+  top: -20px;
+  width: 1px;
+  height: 14px;
+  margin-left: -0.5px;
+  background: linear-gradient(180deg, rgba(217, 168, 119, 0.15), rgba(217, 168, 119, 0.85));
+}
+
+.callout--b::after {
+  left: 50%;
+  top: -30px;
+  transform: translateX(-50%);
+  animation-name: calloutPulseUp;
+}
+
+@keyframes calloutPulseUp {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50% { transform: translateX(-50%) scale(1.5); opacity: 0.65; }
+}
+
+/* Callout placements */
+.callout--tl { left: 5%; top: 10%; }
+.callout--tr { right: 5%; top: 12%; }
+.callout--bl { left: 7%; top: 60%; }
+.callout--br { right: 7%; top: 58%; }
+.callout--l { left: 3%; top: 22%; }
+.callout--b { left: 50%; top: 76%; transform: translateX(-50%); }
+.callout--r { right: 3%; top: 20%; }
+
+/* ── Stage captions ── */
+.anatomy-captions {
+  position: absolute;
+  left: 3%;
+  bottom: 3%;
+  width: min(380px, 48vw);
+  height: 96px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.anatomy-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  opacity: 0;
+}
+
+.caption-index {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: #d9a877;
+}
+
+.anatomy-caption h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: #f0e6d8;
+  margin-bottom: 4px;
+}
+
+.anatomy-caption p {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: rgba(240, 230, 216, 0.66);
+}
+
+/* ── Progress ── */
+.anatomy-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.anatomy-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), #d9a877);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ── Entrance scroll cue ── */
+.anatomy-scrollcue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.anatomy-scrollcue-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 216, 0.65);
+}
+
+.anatomy-scrollcue-line {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(217, 168, 119, 0.9), rgba(217, 168, 119, 0));
+  animation: anatomyScrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes anatomyScrollPulse {
+  0%, 100% { transform: scaleY(0.75); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ── Callout grid: screen-reader only on desktop, visible in
+     mobile / reduced-motion ("static") mode ── */
+.anatomy-callout-grid {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.anatomy-callout-card h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: #f0e6d8;
+  margin-bottom: 4px;
+}
+
+.anatomy-callout-card p {
+  font-size: var(--text-sm);
+  color: rgba(240, 230, 216, 0.66);
+}
+
+/* ── Mobile full-screen pinned scroll mode ── */
+@media (max-width: 899px) {
+  .anatomy {
+    height: 100vh;
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .anatomy-inner {
+    height: 100%;
+    min-height: inherit;
+    justify-content: space-between;
+    padding-bottom: var(--space-12);
+  }
+
+  .anatomy-header {
+    padding: calc(var(--nav-height) + var(--space-3)) var(--space-4) var(--space-2);
+  }
+
+  .anatomy-scene-wrap {
+    position: static;
+    width: 100%;
+    padding: 0;
+  }
+
+  .anatomy-stage {
+    background: linear-gradient(180deg, #dbddd0 0%, #d4d6c8 60%, #c6c8ba 100%);
+  }
+
+  .anatomy-canvas {
+    object-fit: contain;
+    object-position: center 46%;
+  }
+
+  .anatomy-callouts {
+    display: none;
+  }
+
+  .anatomy-captions {
+    position: absolute;
+    left: 50%;
+    top: 61%;
+    bottom: auto;
+    transform: translateX(-50%);
+    width: calc(100% - var(--space-8));
+    max-width: 420px;
+    height: auto;
+    z-index: 6;
+  }
+
+  .anatomy-caption {
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    padding: 14px 16px;
+    background: linear-gradient(155deg, rgba(22, 17, 13, 0.88), rgba(12, 9, 7, 0.94));
+    border: 1px solid rgba(217, 168, 119, 0.34);
+    border-left: 3px solid #d9a877;
+    border-radius: 14px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  .anatomy-caption h3 {
+    color: #ffffff;
+  }
+
+  .anatomy-caption p {
+    color: rgba(250, 245, 238, 0.86);
+  }
+
+  .anatomy-scrollcue {
+    bottom: 86px;
+  }
+
+  .anatomy-progress {
+    bottom: 72px;
+  }
+}
+
+@media (max-width: 560px) {
+  .anatomy-callout-grid,
+  .anatomy[data-mode='static'] .anatomy-callout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anatomy[data-mode='static'] .anatomy-callouts,
+.anatomy[data-mode='static'] .anatomy-captions,
+.anatomy[data-mode='static'] .anatomy-scrollcue,
+.anatomy[data-mode='static'] .anatomy-progress {
+  display: none;
+}
+
+.anatomy[data-mode='static'] {
+  height: auto;
+  min-height: 0;
+}
+
+.anatomy[data-mode='static'] .anatomy-inner {
+  height: auto;
+  min-height: 0;
+  padding-bottom: var(--space-16);
+}
+
+.anatomy[data-mode='static'] .anatomy-scene-wrap {
+  width: 100%;
+  padding: 0 var(--space-4);
+}
+
+.anatomy[data-mode='static'] .anatomy-stage {
+  position: relative;
+  inset: auto;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  max-width: 100%;
+}
+
+.anatomy[data-mode='static'] .anatomy-stage::before,
+.anatomy[data-mode='static'] .anatomy-stage::after {
+  display: none;
+}
+
+.anatomy[data-mode='static'] .anatomy-callout-grid {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  white-space: normal;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6) 0;
+  max-width: var(--max-width);
+}
+
+.anatomy[data-mode='static'] .anatomy-callout-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(181, 128, 90, 0.25);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}

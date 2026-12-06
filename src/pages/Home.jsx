@@ -1,314 +1,292 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import FabricShowcase from '../components/home/FabricShowcase';
+import AnatomySection from '../components/home/AnatomySection';
 import Counter from '../components/UI/Counter';
 import ScrollReveal from '../components/UI/ScrollReveal';
+import TiltCard from '../components/UI/TiltCard';
 import TestimonialCarousel from '../components/UI/TestimonialCarousel';
 import { getAssetUrl } from '../utils/imageUtils';
 import './Home.css';
 
+const MARQUEE_ITEMS = [
+  'Since 2010',
+  '5,000+ Homes Transformed',
+  '500+ Premium Fabrics',
+  'Free Home Consultation',
+  'Motorized Systems',
+  'RS Puram · Coimbatore',
+];
+
+const HEADING_STYLES = [
+  {
+    name: 'Ripple Fold',
+    desc: 'Clean S-waves from head to hem.',
+    image: '/images/headings/ripple-fold.jpg',
+  },
+  {
+    name: 'Pinch Pleat',
+    desc: 'Tailored triple-needle pinches.',
+    image: '/images/headings/pinch-pleat.jpg',
+  },
+  {
+    name: 'Eyelet',
+    desc: 'Cascading waves through metal rings.',
+    image: '/images/headings/eyelet.jpg',
+  },
+  {
+    name: 'Goblet',
+    desc: 'Sculpted V-folds, softly structured.',
+    image: '/images/headings/goblet.jpg',
+  },
+  {
+    name: 'Box Pleat',
+    desc: 'Crisp square boxes, classic form.',
+    image: '/images/headings/box-pleat.jpg',
+  },
+];
+
+const OFFERINGS = [
+  {
+    title: 'Custom Curtains',
+    tag: 'Bespoke Craftsmanship',
+    image: '/images/gallery/curtains-bedroom.png',
+    desc: 'Sheers to blackout velvet — ripple fold, pinch pleat, eyelet and beyond, stitched to your exact measurements.',
+    link: '/services#curtains',
+  },
+  {
+    title: 'Window Blinds',
+    tag: 'Modern Light Control',
+    image: '/images/gallery/blinds-modern.png',
+    desc: 'Zebra, roller, venetian, roman and honeycomb — precision light control for every room and mood.',
+    link: '/services#blinds',
+  },
+  {
+    title: 'Designer Wallpapers',
+    tag: 'Textured Elegance',
+    image: '/images/gallery/wallpaper-room.png',
+    desc: 'Textured, damask, floral and custom murals that turn plain walls into focal points.',
+    link: '/services#wallpapers',
+  },
+  {
+    title: 'Mosquito Nets',
+    tag: 'Invisible Shield',
+    image: '/images/services/mosquito-net.png',
+    desc: 'Sliding, pleated and roller mesh screens — protection without blocking the breeze or the view.',
+    link: '/services#mosquito-nets',
+  },
+  {
+    title: 'Motorized & Smart',
+    tag: 'Automated Luxury',
+    image: '/images/gallery/roller-blinds-office.png',
+    desc: 'Somfy motors with Alexa and Google Home support. Your windows, on a schedule or a whisper.',
+    link: '/services#motorized',
+  },
+  {
+    title: 'Free Home Consultation',
+    tag: 'Design With Experts',
+    image: '/images/hero/hero-main.png',
+    desc: 'Our specialists visit with 500+ swatches, measure precisely, and style with you — at no cost.',
+    link: '/contact',
+  },
+];
+
+const STATS = [
+  { end: 10, suffix: '+', label: 'Years of Excellence' },
+  { end: 5000, suffix: '+', label: 'Happy Homes' },
+  { end: 500, suffix: '+', label: 'Fabric Varieties' },
+  { end: 15000, suffix: '+', label: 'Windows Transformed' },
+];
+
+const PROCESS_STEPS = [
+  { num: '01', title: 'Consultation', desc: 'Free in-home visit, precise measurement and honest advice.' },
+  { num: '02', title: 'Design', desc: 'Choose from 500+ fabrics with our styling experts.' },
+  { num: '03', title: 'Fabrication', desc: 'Custom stitching and crafting to the millimetre.' },
+  { num: '04', title: 'Installation', desc: 'White-glove fitting with flawless track operation.' },
+];
+
 const Home = () => {
-  // Hero animations
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
-  };
-
-  const services = [
-    {
-      title: 'Custom Curtains',
-      tag: 'Bespoke Craftsmanship',
-      image: '/images/gallery/curtains-bedroom.png',
-      desc: "Exquisite tailored fabrics and perfect pleats designed to elevate your home's interior elegance.",
-      link: '/services#curtains'
-    },
-    {
-      title: 'Window Blinds',
-      tag: 'Modern Light Control',
-      image: '/images/gallery/blinds-modern.png',
-      desc: 'Precision zebra, motorized, roller, and vertical blinds offering versatile privacy and sunlight control.',
-      link: '/services#blinds'
-    },
-    {
-      title: 'Designer Wallpapers',
-      tag: 'Textured Elegance',
-      image: '/images/gallery/wallpaper-room.png',
-      desc: 'Transform plain accent walls into breathtaking artistic focal points with our luxury wallpapers.',
-      link: '/services#wallpapers'
-    },
-    {
-      title: 'Mosquito Nets',
-      tag: 'Invisible Shield',
-      image: '/images/services/mosquito-net.png',
-      desc: 'Sleek, durable insect protection nets engineered for unobtrusive views and fresh ventilation.',
-      link: '/services#mosquito-nets'
-    }
-  ];
-
-  const roadmapSteps = [
-    {
-      step: '01',
-      phase: 'SELECTION',
-      title: 'Premium Fabrics',
-      tagline: 'Uncompromising Quality',
-      desc: 'We source only the finest materials, ensuring long-lasting durability, fade-resistance, and unparalleled touch and drape elegance.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m8 17 4 4 4-4"></path></svg>
-      )
-    },
-    {
-      step: '02',
-      phase: 'PRECISION',
-      title: 'Expert Craftsmanship',
-      tagline: 'Bespoke Tailoring',
-      desc: 'Meticulous attention to detail in every pleat and hem, creating bespoke window treatments tailored precisely to your measurements.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m14 14-4-4"></path><path d="m9 9 1 1"></path></svg>
-      )
-    },
-    {
-      step: '03',
-      phase: 'FITTING',
-      title: 'Free Installation',
-      tagline: 'White-Glove Fitting',
-      desc: 'Our experienced installation master team ensures flawless fitting, smooth track operation, and immaculate setup at zero extra cost.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-      )
-    },
-    {
-      step: '04',
-      phase: 'CARE',
-      title: 'After-Sale Support',
-      tagline: 'Lifetime Support',
-      desc: 'We build lasting relationships. Enjoy complete peace of mind with our dedicated maintenance guidance and long-term care support.',
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-      )
-    }
-  ];
-
   return (
     <div className="home-page">
-      {/* 1. Hero Section */}
-      <section className="hero-section">
-        <div className="container hero-container">
-          <motion.div 
-            className="hero-content"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.span className="hero-label label-text" variants={itemVariants}>
-              PREMIUM WINDOW SOLUTIONS IN COIMBATORE
-            </motion.span>
-            <motion.h1 className="hero-title" variants={itemVariants}>
-              Elegance Woven Into Every Thread
-            </motion.h1>
-            <motion.p className="hero-desc" variants={itemVariants}>
-              Transform your living spaces with bespoke curtains, designer blinds, and luxurious window treatments. Handcrafted with passion since 2010.
-            </motion.p>
-            <motion.div className="hero-actions" variants={itemVariants}>
-              <Link to="/gallery" className="btn btn-primary">Explore Collection</Link>
-              <Link to="/contact" className="btn btn-outline">Free Consultation</Link>
-            </motion.div>
-          </motion.div>
-          <motion.div 
-            className="hero-image-wrapper"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-          >
-            <img src={getAssetUrl('/images/hero/hero-main.png')} alt="Luxurious Curtains" className="hero-image" />
-          </motion.div>
-        </div>
-      </section>
+      {/* 1. Entrance — full-screen realistic curtain track, hooks & drapes */}
+      <AnatomySection />
 
-      {/* 2. Trust Bar */}
-      <section className="trust-section bg-surface section-padding">
-        <div className="container">
-          <ScrollReveal>
-            <div className="trust-grid">
-              <div className="trust-item">
-                <Counter end={10} suffix="+" />
-                <p>Years Experience</p>
-              </div>
-              <div className="trust-item">
-                <Counter end={5000} suffix="+" />
-                <p>Happy Homes</p>
-              </div>
-              <div className="trust-item">
-                <Counter end={500} suffix="+" />
-                <p>Fabric Choices</p>
-              </div>
-              <div className="trust-item">
-                <Counter end={100} suffix="%" />
-                <p>Satisfaction</p>
-              </div>
+      {/* 2. Marquee ribbon */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-inner">
+          {[0, 1].map((dup) => (
+            <div className="marquee-group" key={dup}>
+              {MARQUEE_ITEMS.map((item) => (
+                <span className="marquee-item" key={`${dup}-${item}`}>
+                  {item}
+                  <svg className="marquee-star" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" />
+                  </svg>
+                </span>
+              ))}
             </div>
-          </ScrollReveal>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* 3. Featured Services */}
-      <section className="services-section bg-surface section-padding">
+      {/* 4. 3D fabric showcase */}
+      <FabricShowcase />
+
+      {/* 5. Heading styles */}
+      <section className="heading-styles" aria-label="Curtain heading styles">
         <div className="container">
           <ScrollReveal>
             <div className="section-header text-center">
-              <span className="label-text">WHAT WE DO</span>
-              <h2 className="section-title">Our Premium Services</h2>
+              <span className="section-label">The Finishing Touch</span>
+              <h2 className="section-title">Choose Your Heading Style</h2>
+              <p className="section-subtitle">
+                The silhouette at the top of every drape — five signature headings, all tailored to order.
+              </p>
             </div>
           </ScrollReveal>
-          
-          <div className="services-grid">
-            {services.map((service, index) => (
-              <ScrollReveal key={index} delay={index * 0.1}>
-                <Link to={service.link} className="service-card-redesigned">
-                  <div className="service-card-image-wrapper">
-                    <img src={getAssetUrl(service.image)} alt={service.title} loading="lazy" />
-                    <div className="service-card-overlay" />
-                    <span className="service-card-number">0{index + 1}</span>
-                    <span className="service-card-tag">{service.tag}</span>
+
+          <div className="heading-grid">
+            {HEADING_STYLES.map((style, index) => (
+              <ScrollReveal key={style.name} delay={index * 0.08}>
+                <div className="heading-card">
+                  <div className="heading-thumb">
+                    <img
+                      src={getAssetUrl(style.image)}
+                      alt={`${style.name} curtain heading style`}
+                    />
                   </div>
-                  <div className="service-card-body">
-                    <h3 className="service-card-title">{service.title}</h3>
-                    <p className="service-card-desc">{service.desc}</p>
-                    <div className="service-card-footer">
-                      <span className="service-card-cta">Explore Collection</span>
-                      <div className="service-card-arrow">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                      </div>
-                    </div>
+                  <div className="heading-card-body">
+                    <h3>{style.name}</h3>
+                    <p>{style.desc}</p>
                   </div>
-                </Link>
+                </div>
               </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Why Choose Us / Roadmap Journey */}
-      <section className="why-us-section roadmap-section bg-white section-padding">
+      {/* 6. Offerings */}
+      <section className="offerings" aria-label="Our services">
         <div className="container">
           <ScrollReveal>
             <div className="section-header text-center">
-              <span className="label-text">OUR QUALITY ROADMAP</span>
-              <h2 className="section-title">Craftsmanship That Speaks</h2>
+              <span className="section-label">What We Do</span>
+              <h2 className="section-title">Everything Between Wall and Window</h2>
               <p className="section-subtitle">
-                A 4-step benchmark path driving perfection from fabric selection to long-term care.
+                Six specialised services, one accountable team — from first swatch to final fitting.
               </p>
             </div>
           </ScrollReveal>
 
-          <div className="roadmap-wrapper">
-            {/* Connected progress path line */}
-            <div className="roadmap-path-line" />
-
-            <div className="roadmap-steps-grid">
-              {roadmapSteps.map((stepItem, index) => (
-                <ScrollReveal key={index} delay={index * 0.15}>
-                  <div className="roadmap-card-item">
-                    {/* Node marker on the line */}
-                    <div className="roadmap-node-marker">
-                      <div className="roadmap-node-icon">{stepItem.icon}</div>
-                      <span className="roadmap-node-badge">{stepItem.step}</span>
+          <div className="offerings-grid">
+            {OFFERINGS.map((item, index) => (
+              <ScrollReveal key={item.title} delay={(index % 3) * 0.1}>
+                <TiltCard className="offering-tilt">
+                  <Link to={item.link} className="offering-card">
+                    <div className="offering-image">
+                      <img src={getAssetUrl(item.image)} alt={item.title} loading="lazy" />
+                      <span className="offering-tag">{item.tag}</span>
                     </div>
-
-                    {/* Milestone Card */}
-                    <div className="roadmap-card-content">
-                      <div className="roadmap-card-header">
-                        <span className="roadmap-phase-tag">{stepItem.phase}</span>
-                        <span className="roadmap-step-num">STAGE {stepItem.step}</span>
-                      </div>
-                      <h3 className="roadmap-card-title">{stepItem.title}</h3>
-                      <span className="roadmap-card-tagline">{stepItem.tagline}</span>
-                      <p className="roadmap-card-desc">{stepItem.desc}</p>
-                      <div className="roadmap-card-accent-bar" />
+                    <div className="offering-body">
+                      <h3>{item.title}</h3>
+                      <p>{item.desc}</p>
+                      <span className="offering-cta">
+                        Explore
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+                      </span>
                     </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
+                  </Link>
+                </TiltCard>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Process Steps */}
-      <section className="process-section bg-surface section-padding">
+      {/* 7. Stats band */}
+      <section className="stats-band" aria-label="VCW by the numbers">
+        <div className="container">
+          <div className="home-stats-grid">
+            {STATS.map((stat, index) => (
+              <ScrollReveal key={stat.label} delay={index * 0.1}>
+                <Counter end={stat.end} suffix={stat.suffix} className="stats-counter" label={stat.label} />
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Process */}
+      <section className="process" aria-label="How it works">
         <div className="container">
           <ScrollReveal>
             <div className="section-header text-center">
-              <span className="label-text">OUR PROCESS</span>
+              <span className="section-label">How It Works</span>
               <h2 className="section-title">From Vision to Reality</h2>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal>
-            <div className="process-wrapper">
-              <div className="process-line"></div>
-              <div className="process-steps">
-                <div className="process-step">
-                  <div className="step-number">1</div>
-                  <h4 className="step-title">Consultation</h4>
-                  <p className="step-desc">Free in-home visit & measurement</p>
+          <div className="journey-steps">
+            <motion.div
+              className="journey-line"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            />
+            {PROCESS_STEPS.map((step, index) => (
+              <ScrollReveal key={step.num} delay={index * 0.12}>
+                <div className="journey-step">
+                  <div className="journey-number">{step.num}</div>
+                  <h4>{step.title}</h4>
+                  <p>{step.desc}</p>
                 </div>
-                <div className="process-step">
-                  <div className="step-number">2</div>
-                  <h4 className="step-title">Design</h4>
-                  <p className="step-desc">Choose fabrics & style</p>
-                </div>
-                <div className="process-step">
-                  <div className="step-number">3</div>
-                  <h4 className="step-title">Fabrication</h4>
-                  <p className="step-desc">Custom stitching & crafting</p>
-                </div>
-                <div className="process-step">
-                  <div className="step-number">4</div>
-                  <h4 className="step-title">Installation</h4>
-                  <p className="step-desc">Professional fitting & setup</p>
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 6. Testimonials */}
-      <section className="testimonials-section bg-white section-padding">
+      {/* 9. Testimonials */}
+      <section className="testimonials" aria-label="Client testimonials">
         <div className="container">
           <ScrollReveal>
             <div className="section-header text-center">
-              <span className="label-text">CLIENT LOVE</span>
+              <span className="section-label">Client Love</span>
               <h2 className="section-title">What Our Clients Say</h2>
             </div>
           </ScrollReveal>
-          
           <ScrollReveal>
             <TestimonialCarousel />
           </ScrollReveal>
         </div>
       </section>
 
-      {/* 7. CTA Section */}
-      <section className="cta-section">
+      {/* 10. CTA */}
+      <section className="cta" aria-label="Book a consultation">
+        <div className="cta-folds" aria-hidden="true" />
         <div className="container">
           <ScrollReveal>
             <div className="cta-content text-center">
-              <h2>Ready to Transform Your Space?</h2>
-              <p>Book a free in-home consultation and let us bring your vision to life.</p>
+              <span className="section-label">Your Space, Transformed</span>
+              <h2 className="cta-heading">Ready to Draw the Curtain<br />on Ordinary?</h2>
+              <p className="cta-sub">
+                Book a free in-home consultation — we arrive with 500+ fabrics,
+                leave with a plan, and fit it all flawlessly.
+              </p>
               <div className="cta-actions">
-                <Link to="/contact" className="btn btn-primary cta-btn">Book Free Consultation</Link>
-                <a href="tel:+919750366770" className="btn btn-outline cta-btn-outline">Call Now: +91 97503 66770</a>
+                <Link to="/contact" className="btn btn-primary btn-lg">Book Free Consultation</Link>
+                <a href="tel:+919750366770" className="btn btn-outline-light btn-lg">Call +91 97503 66770</a>
+                <a
+                  href="https://wa.me/919750366770"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline-light btn-lg"
+                >
+                  WhatsApp Us
+                </a>
               </div>
             </div>
           </ScrollReveal>

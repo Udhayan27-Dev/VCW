@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  /* Light text while floating over the dark home hero */
+  const overHero = pathname === '/' && !isScrolled && !isMobileMenuOpen;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,7 +40,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${overHero ? 'navbar--over-hero' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
           VCW <span className="logo-text">| Vigneshwara Curtains & Interiors</span>
