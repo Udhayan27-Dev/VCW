@@ -181,7 +181,7 @@
 .track-thumb {
   position: relative;
   width: 100%;
-  aspect-ratio: 2.2 / 1;
+  aspect-ratio: 2.5 / 1;
   overflow: hidden;
   background: #ebe4da;
 }
