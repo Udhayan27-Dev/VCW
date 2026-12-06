@@ -1,5 +1,5 @@
 /* ============================================
-   VCW Fabric Showcase — 3D Gliding Carousel
+   VCW Fabric Showcase — Full-Width Grid
    ============================================ */
 
 .showcase {
@@ -13,11 +13,8 @@
 .showcase-viewport {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.25rem, 3vh, 2rem);
+  gap: var(--space-8);
   padding: var(--space-12) 0;
-  perspective: 1300px;
-  perspective-origin: 50% 46%;
 }
 
 .showcase-header {
@@ -29,52 +26,22 @@
   margin-top: var(--space-2);
 }
 
-/* ── 3D stage ── */
-.showcase-stage {
-  position: relative;
+/* ── Full-width grid ── */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-5);
   width: 100%;
-  transform-style: preserve-3d;
+  padding: 0 clamp(1rem, 2.5vw, 2.5rem);
+  align-items: stretch;
 }
 
-.showcase-stage::before,
-.showcase-stage::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: clamp(24px, 8vw, 120px);
-  z-index: 5;
-  pointer-events: none;
-}
-
-.showcase-stage::before {
-  left: 0;
-  background: linear-gradient(90deg, var(--color-surface), transparent);
-}
-
-.showcase-stage::after {
-  right: 0;
-  background: linear-gradient(270deg, var(--color-surface), transparent);
-}
-
-.showcase-track {
-  display: flex;
-  gap: clamp(1.25rem, 2.5vw, 2.25rem);
-  width: max-content;
-  padding-inline: max(7vw, calc(50vw - 175px));
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-/* ── Card (slot owns layout, card owns the 3D transform) ── */
-.fabric-slot {
-  flex: 0 0 auto;
+.showcase-grid > * {
+  height: 100%;
 }
 
 .fabric-card {
-  width: clamp(270px, 24vw, 340px);
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
+  height: 100%;
 }
 
 .fabric-inner {
@@ -98,27 +65,24 @@
   box-shadow: var(--shadow-xl), 0 0 0 1px rgba(181, 128, 90, 0.18);
 }
 
-/* ── Fabric swatches (pure CSS textures) ── */
+/* ── Fabric swatches ── */
 .fabric-swatch {
   position: relative;
   height: 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
+  background: #ebe4da;
 }
 
-.fabric-drape {
-  width: 120px;
-  height: 84px;
-  position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+.fabric-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.6s var(--ease-out);
 }
 
-.fabric-card:hover .fabric-drape {
-  transform: translateY(-6px) scale(1.06);
+.fabric-card:hover .fabric-photo {
+  transform: scale(1.06);
 }
 
 .fabric-swatch-gloss {
@@ -253,81 +217,26 @@
   color: var(--color-accent-hover);
 }
 
-/* ── Footer: hint + progress ── */
-.showcase-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: 0 var(--space-6);
+/* ── Responsive grid ── */
+@media (max-width: 1180px) {
+  .showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.showcase-hint {
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  color: var(--color-text-muted);
-}
-
-.showcase-progress {
-  width: min(220px, 40vw);
-  height: 2px;
-  border-radius: var(--radius-full);
-  background: var(--color-border-dark);
-  overflow: hidden;
-}
-
-.showcase-progress span {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--color-accent), #d9a877);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-/* ── Mobile: native horizontal scroll, no pin ── */
-@media (max-width: 899px) {
+@media (max-width: 768px) {
   .showcase-viewport {
-    min-height: 0;
-    padding: var(--space-20) 0 var(--space-16);
-    perspective: none;
+    padding: var(--space-10) 0;
   }
 
-  .showcase-stage {
-    overflow: visible;
+  .showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
   }
+}
 
-  .showcase-track {
-    width: auto;
-    padding-inline: var(--space-6);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: var(--space-4);
-  }
-
-  .showcase-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .fabric-slot {
-    width: min(78vw, 330px);
-    scroll-snap-align: center;
-  }
-
-  .fabric-card {
-    width: 100%;
-  }
-
-  .showcase-stage::before,
-  .showcase-stage::after {
-    display: none;
-  }
-
-  .showcase-footer {
-    display: none;
+@media (max-width: 520px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
   }
 }
