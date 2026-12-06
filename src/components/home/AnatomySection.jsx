@@ -136,7 +136,7 @@ const AnatomySection = () => {
         state.frame = 0;
         drawFrame(0);
 
-        /* Smooth entrance reveal on initial site load */
+        /* Smooth entrance reveal on initial site load (starts with Stage 01 visible) */
         gsap.fromTo(
           q('.anatomy-header'),
           { autoAlpha: 0, y: 18 },
@@ -148,9 +148,19 @@ const AnatomySection = () => {
           { autoAlpha: 1, scale: 1, duration: 0.85, ease: 'power3.out', delay: 0.15 }
         );
         gsap.fromTo(
+          q('.anatomy-caption--1'),
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', delay: 0.28 }
+        );
+        gsap.fromTo(
+          q('.callout[data-set="a"]'),
+          { autoAlpha: 0, y: 12 },
+          { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', delay: 0.32 }
+        );
+        gsap.fromTo(
           q('.anatomy-scrollcue'),
           { autoAlpha: 0, y: 8 },
-          { autoAlpha: 1, y: 0, duration: 0.65, ease: 'power2.out', delay: 0.4 }
+          { autoAlpha: 1, y: 0, duration: 0.65, ease: 'power2.out', delay: 0.45 }
         );
 
         const tl = gsap.timeline({
@@ -168,8 +178,8 @@ const AnatomySection = () => {
           },
         });
 
-        tl.set(q('.anatomy-caption'), { autoAlpha: 0, y: 14 })
-          .set(q('.callout'), { autoAlpha: 0, y: 14 })
+        tl.set(q('.anatomy-caption:not(.anatomy-caption--1)'), { autoAlpha: 0, y: 14 })
+          .set(q('.callout:not([data-set="a"])'), { autoAlpha: 0, y: 14 })
 
           /* Fade out scroll cue as soon as user starts scrolling */
           .to(q('.anatomy-scrollcue'), { autoAlpha: 0, y: -8, duration: 0.05, ease: 'power2.in' }, 0)
@@ -186,11 +196,9 @@ const AnatomySection = () => {
             0
           )
 
-          /* Stage 01: Alloy Track & Brackets (0.02 -> 0.34) */
-          .to(q('.anatomy-caption--1'), { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0.02)
-          .to(q('.callout[data-set="a"]'), { autoAlpha: 1, y: 0, duration: 0.08, stagger: 0.04, ease: 'power2.out' }, 0.05)
-          .to(q('.callout[data-set="a"]'), { autoAlpha: 0, y: -10, duration: 0.06, stagger: 0.02 }, 0.30)
-          .to(q('.anatomy-caption--1'), { autoAlpha: 0, y: -12, duration: 0.06 }, 0.31)
+          /* Stage 01 already visible at 0 -> fades out around 0.28 */
+          .to(q('.callout[data-set="a"]'), { autoAlpha: 0, y: -10, duration: 0.07, stagger: 0.02 }, 0.27)
+          .to(q('.anatomy-caption--1'), { autoAlpha: 0, y: -12, duration: 0.07 }, 0.28)
 
           /* Stage 02: Carriers & Ring Hooks (0.36 -> 0.68) */
           .to(q('.anatomy-caption--2'), { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0.36)
@@ -225,6 +233,11 @@ const AnatomySection = () => {
           { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power3.out', delay: 0.1 }
         );
         gsap.fromTo(
+          q('.anatomy-caption--1'),
+          { autoAlpha: 0, y: 10 },
+          { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', delay: 0.2 }
+        );
+        gsap.fromTo(
           q('.anatomy-scrollcue'),
           { autoAlpha: 0, y: 6 },
           { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out', delay: 0.3 }
@@ -245,7 +258,7 @@ const AnatomySection = () => {
           },
         });
 
-        tl.set(q('.anatomy-caption'), { autoAlpha: 0, y: 10 })
+        tl.set(q('.anatomy-caption:not(.anatomy-caption--1)'), { autoAlpha: 0, y: 10 })
           .to(q('.anatomy-scrollcue'), { autoAlpha: 0, y: -6, duration: 0.06, ease: 'power2.in' }, 0)
           .to(
             state,
@@ -257,8 +270,7 @@ const AnatomySection = () => {
             },
             0
           )
-          .to(q('.anatomy-caption--1'), { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0.02)
-          .to(q('.anatomy-caption--1'), { autoAlpha: 0, y: -10, duration: 0.06 }, 0.31)
+          .to(q('.anatomy-caption--1'), { autoAlpha: 0, y: -10, duration: 0.07 }, 0.28)
           .to(q('.anatomy-caption--2'), { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0.36)
           .to(q('.anatomy-caption--2'), { autoAlpha: 0, y: -10, duration: 0.06 }, 0.65)
           .to(q('.anatomy-caption--3'), { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0.70);
